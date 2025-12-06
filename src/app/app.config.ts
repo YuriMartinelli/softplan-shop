@@ -15,9 +15,9 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withFetch()),
     provideStore(),
-    // Registra o estado de Produtos
+
     provideState(productFeature),
-    // Registra os efeitos de Produtos
+
     provideEffects([ProductEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() })
   ]
