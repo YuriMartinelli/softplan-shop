@@ -6,7 +6,6 @@ import { provideStore, provideState } from '@ngrx/store'; // Importe provideStat
 import { provideEffects } from '@ngrx/effects';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 
-// Imports da Feature
 import { productFeature } from './features/products/data-access/state/product.reducer';
 import { ProductEffects } from './features/products/data-access/state/product.effects';
 

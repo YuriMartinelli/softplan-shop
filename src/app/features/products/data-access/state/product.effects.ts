@@ -39,7 +39,4 @@ export class ProductEffects {
             )
         )
     );
-
-    // Dica PRO: Você pode adicionar aqui Create e Update depois.
-    // Fizemos Load e Delete para testar o fluxo primeiro.
 }
