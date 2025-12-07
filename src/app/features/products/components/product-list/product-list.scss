@@ -103,3 +103,20 @@
   
   &:hover { background: #0056b3; }
 }
+
+
+.loading-state, .error-state {
+  padding: 2rem;
+  text-align: center;
+
+  p {
+    font-size: 1rem;
+    color: #666;
+  }
+}
+
+.error-state {
+  p {
+    color: #c62828;
+  }
+}
