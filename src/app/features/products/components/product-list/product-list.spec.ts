@@ -4,6 +4,7 @@ import { of } from 'rxjs';
 
 import { ProductListComponent } from './product-list.component';
 import { ConfirmationDialogService } from '../../../../shared/services/confirmation-dialog.service';
+import { ProductActions } from '../../data-access/state/product.actions';
 
 describe('ProductListComponent', () => {
   let component: ProductListComponent;
@@ -40,15 +41,18 @@ describe('ProductListComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should show confirmation dialog when deleting a product', () => {
+  it('should show confirmation dialog and dispatch delete action when user confirms', () => {
+    const dispatchSpy = jest.spyOn(store, 'dispatch');
     (dialogService.confirm as jest.Mock).mockReturnValue(of(true));
 
     component.onDelete(1);
 
     expect(dialogService.confirm).toHaveBeenCalledWith('Tem certeza que deseja remover este produto?');
+    expect(dispatchSpy).toHaveBeenCalledWith(ProductActions.productApi.deleteProduct({ id: 1 }));
   });
 
   it('should not dispatch delete action when user cancels', () => {
+    const dispatchSpy = jest.spyOn(store, 'dispatch');
     (dialogService.confirm as jest.Mock).mockReturnValue(of(false));
     const dispatchSpy = jest.spyOn(store, 'dispatch');
 
@@ -56,5 +60,6 @@ describe('ProductListComponent', () => {
 
     expect(dialogService.confirm).toHaveBeenCalled();
     expect(dispatchSpy).not.toHaveBeenCalled();
+    expect(dispatchSpy).not.toHaveBeenCalledWith(ProductActions.productApi.deleteProduct({ id: 1 }));
   });
 });
