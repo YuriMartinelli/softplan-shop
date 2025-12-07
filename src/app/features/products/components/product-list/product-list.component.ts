@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, ChangeDetectionStrategy, DestroyRef } from '@angular/core';
-import { CommonModule } from '@angular/common'; // Para CurrencyPipe
+import { CommonModule } from '@angular/common'; // For CurrencyPipe
 import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
