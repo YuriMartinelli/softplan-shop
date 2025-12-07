@@ -8,7 +8,7 @@ export const routes: Routes = [
     },
     {
         path: 'products',
-        loadComponent: () => import('./features/products/components/product-list/product-list')
+        loadComponent: () => import('./features/products/components/product-list/product-list.component')
             .then(m => m.ProductListComponent)
     }
     // {

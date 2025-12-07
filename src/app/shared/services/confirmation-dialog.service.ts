@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, Subject } from 'rxjs';
+import { Observable, Subject, first } from 'rxjs';
 
 export interface ConfirmationDialogData {
   message: string;
@@ -27,14 +27,8 @@ export class ConfirmationDialogService {
 
     this.dialogSubject.next(data);
 
-    return new Observable(observer => {
-      const subscription = this.responseSubject.subscribe(response => {
-        observer.next(response);
-        observer.complete();
-      });
-
-      return () => subscription.unsubscribe();
-    });
+    // Use first() to automatically complete and unsubscribe after receiving one value
+    return this.responseSubject.pipe(first());
   }
 
   respond(confirmed: boolean): void {
