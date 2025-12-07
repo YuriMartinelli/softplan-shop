@@ -54,10 +54,12 @@ describe('ProductListComponent', () => {
   it('should not dispatch delete action when user cancels', () => {
     const dispatchSpy = jest.spyOn(store, 'dispatch');
     (dialogService.confirm as jest.Mock).mockReturnValue(of(false));
+    const dispatchSpy = jest.spyOn(store, 'dispatch');
 
     component.onDelete(1);
 
     expect(dialogService.confirm).toHaveBeenCalled();
+    expect(dispatchSpy).not.toHaveBeenCalled();
     expect(dispatchSpy).not.toHaveBeenCalledWith(ProductActions.productApi.deleteProduct({ id: 1 }));
   });
 });
