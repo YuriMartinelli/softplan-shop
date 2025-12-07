@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ProductsService } from '../products.service';
 import { ProductActions } from './product.actions';
-import { catchError, map, mergeMap, of } from 'rxjs';
+import { catchError, exhaustMap, map, mergeMap, of } from 'rxjs';
 
 @Injectable()
 export class ProductEffects {
@@ -28,7 +28,7 @@ export class ProductEffects {
     deleteProduct$ = createEffect(() =>
         this.actions$.pipe(
             ofType(this.api.deleteProduct),
-            mergeMap(({ id }) =>
+            exhaustMap(({ id }) =>
                 this.productsService.delete(id).pipe(
                     // Note: Passamos o ID de volta para saber qual remover do estado
                     map(() => this.api.deleteProductSuccess({ id })),
