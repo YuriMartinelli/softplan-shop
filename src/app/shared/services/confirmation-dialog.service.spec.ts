@@ -84,4 +84,47 @@ describe('ConfirmationDialogService', () => {
     // No response is sent
     await expect(promise).rejects.toThrow();
   });
+
+  it('should handle sequential dialogs correctly with isolated responses', async () => {
+    // First dialog: open and respond immediately
+    const firstPromise = lastValueFrom(service.confirm('First dialog'));
+    service.respond(true);
+    const firstResult = await firstPromise;
+    expect(firstResult).toBe(true);
+    
+    // Second dialog: open and respond immediately
+    const secondPromise = lastValueFrom(service.confirm('Second dialog'));
+    service.respond(false);
+    const secondResult = await secondPromise;
+    expect(secondResult).toBe(false);
+    
+    // Verify responses were isolated to their respective dialogs
+    expect(firstResult).not.toBe(secondResult);
+  });
+
+  it('should not contaminate previous dialog subscriptions when new dialog is opened', async () => {
+    // This test verifies the fix for the issue where opening a new dialog
+    // would cause the previous dialog's subscribers to receive the new response
+    
+    const results: boolean[] = [];
+    
+    // Open first dialog and subscribe
+    const firstObservable = service.confirm('First dialog');
+    firstObservable.subscribe(result => results.push(result));
+    
+    // Open second dialog (which should create a NEW subject)
+    const secondObservable = service.confirm('Second dialog');
+    secondObservable.subscribe(result => results.push(result));
+    
+    // Respond to the current (second) dialog
+    service.respond(false);
+    
+    // Wait a bit for async operations
+    await new Promise(resolve => setTimeout(resolve, 10));
+    
+    // Only the second dialog should have received a response
+    // The first dialog's subscription should NOT have received anything
+    expect(results.length).toBe(1);
+    expect(results[0]).toBe(false);
+  });
 });
