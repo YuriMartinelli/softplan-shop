@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideMockStore } from '@ngrx/store/testing';
+import { provideMockStore, MockStore } from '@ngrx/store/testing';
 import { of } from 'rxjs';
 
 import { ProductListComponent } from './product-list.component';
@@ -9,6 +9,7 @@ describe('ProductListComponent', () => {
   let component: ProductListComponent;
   let fixture: ComponentFixture<ProductListComponent>;
   let dialogService: ConfirmationDialogService;
+  let store: MockStore;
 
   beforeEach(async () => {
     const dialogServiceSpy = {
@@ -31,6 +32,7 @@ describe('ProductListComponent', () => {
     fixture = TestBed.createComponent(ProductListComponent);
     component = fixture.componentInstance;
     dialogService = TestBed.inject(ConfirmationDialogService);
+    store = TestBed.inject(MockStore);
     await fixture.whenStable();
   });
 
@@ -48,9 +50,11 @@ describe('ProductListComponent', () => {
 
   it('should not dispatch delete action when user cancels', () => {
     (dialogService.confirm as jest.Mock).mockReturnValue(of(false));
+    const dispatchSpy = jest.spyOn(store, 'dispatch');
 
     component.onDelete(1);
 
     expect(dialogService.confirm).toHaveBeenCalled();
+    expect(dispatchSpy).not.toHaveBeenCalled();
   });
 });
