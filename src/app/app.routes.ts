@@ -1,3 +1,22 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {
+        path: '',
+        redirectTo: 'products',
+        pathMatch: 'full'
+    },
+    {
+        path: 'products',
+        loadComponent: () => import('./features/products/components/product-list/product-list')
+            .then(m => m.ProductListComponent)
+    }
+    // {
+    //   path: 'create',
+    //   loadComponent: () => import('./features/products/components/product-form/product-form.component').then(m => m.ProductFormComponent)
+    // },
+    // {
+    //   path: 'edit/:id',
+    //   loadComponent: () => import('./features/products/components/product-form/product-form.component').then(m => m.ProductFormComponent)
+    // }
+];
