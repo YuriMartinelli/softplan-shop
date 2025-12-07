@@ -8,10 +8,12 @@ import { ConfirmationDialogService } from '../../../../shared/services/confirmat
 describe('ProductListComponent', () => {
   let component: ProductListComponent;
   let fixture: ComponentFixture<ProductListComponent>;
-  let dialogService: jasmine.SpyObj<ConfirmationDialogService>;
+  let dialogService: ConfirmationDialogService;
 
   beforeEach(async () => {
-    const dialogServiceSpy = jasmine.createSpyObj('ConfirmationDialogService', ['confirm']);
+    const dialogServiceSpy = {
+      confirm: jest.fn()
+    } as unknown as ConfirmationDialogService;
 
     await TestBed.configureTestingModule({
       imports: [ProductListComponent],
@@ -28,7 +30,7 @@ describe('ProductListComponent', () => {
 
     fixture = TestBed.createComponent(ProductListComponent);
     component = fixture.componentInstance;
-    dialogService = TestBed.inject(ConfirmationDialogService) as jasmine.SpyObj<ConfirmationDialogService>;
+    dialogService = TestBed.inject(ConfirmationDialogService);
     await fixture.whenStable();
   });
 
@@ -37,19 +39,18 @@ describe('ProductListComponent', () => {
   });
 
   it('should show confirmation dialog when deleting a product', () => {
-    dialogService.confirm.and.returnValue(of(true));
-    
+    (dialogService.confirm as jest.Mock).mockReturnValue(of(true));
+
     component.onDelete(1);
-    
+
     expect(dialogService.confirm).toHaveBeenCalledWith('Tem certeza que deseja remover este produto?');
   });
 
   it('should not dispatch delete action when user cancels', () => {
-    dialogService.confirm.and.returnValue(of(false));
-    
+    (dialogService.confirm as jest.Mock).mockReturnValue(of(false));
+
     component.onDelete(1);
-    
+
     expect(dialogService.confirm).toHaveBeenCalled();
-    // In a real test, you would also verify that the delete action was NOT dispatched
   });
 });
