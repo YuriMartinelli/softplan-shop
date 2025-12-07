@@ -25,6 +25,20 @@ export class ConfirmationDialogService {
       cancelText: 'Cancelar'
     };
 
+    // Create a new Subject for each dialog request to avoid cross-dialog contamination
+    const responseSubject = new Subject<boolean>();
+    this.currentResponseSubject = responseSubject;
+    
+    this.dialogSubject.next(data);
+
+    // Return an observable that completes after the first emission
+    return responseSubject.pipe(first());
+  }
+
+  respond(confirmed: boolean): void {
+    if (this.currentResponseSubject) {
+      this.currentResponseSubject.next(confirmed);
+      this.currentResponseSubject.complete();
     // Complete any pending response subject to prevent memory leaks
     if (this.currentResponseSubject) {
       this.currentResponseSubject.complete();
