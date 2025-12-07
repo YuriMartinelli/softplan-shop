@@ -4,7 +4,7 @@
        aria-modal="true"
        [attr.aria-labelledby]="currentDialog.title ? 'dialog-title' : null"
        [attr.aria-label]="!currentDialog.title ? currentDialog.message : null"
-       (click)="onCancel()" 
+       
        tabindex="-1">
     <div #dialogContainer
          class="dialog-container" 

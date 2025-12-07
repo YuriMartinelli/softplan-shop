@@ -39,6 +39,26 @@ export class ConfirmationDialogService {
     if (this.currentResponseSubject) {
       this.currentResponseSubject.next(confirmed);
       this.currentResponseSubject.complete();
+    // Complete any pending response subject to prevent memory leaks
+    if (this.currentResponseSubject) {
+      this.currentResponseSubject.complete();
+    }
+
+    // Create a fresh Subject for each confirmation request to avoid cross-contamination
+    this.currentResponseSubject = new Subject<boolean>();
+
+    this.dialogSubject.next(data);
+
+    // Use first() to automatically complete and unsubscribe after receiving one value
+    return this.currentResponseSubject.pipe(first());
+  }
+
+  respond(confirmed: boolean): void {
+    const subject = this.currentResponseSubject;
+    if (subject) {
+      this.currentResponseSubject = null;
+      subject.next(confirmed);
+      subject.complete();
     }
   }
 }
