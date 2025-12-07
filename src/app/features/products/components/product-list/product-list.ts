@@ -17,17 +17,13 @@ import { selectItems, selectLoading, selectError } from '../../data-access/state
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProductListComponent implements OnInit {
-  private store = inject(Store);
+  private readonly store = inject(Store);
 
-  // --- Signals do Estado Global (NGRX) ---
-  // O NGRX converte automaticamente o Observable do seletor para um Signal de leitura
   products = this.store.selectSignal(selectItems);
   isLoading = this.store.selectSignal(selectLoading);
   error = this.store.selectSignal(selectError);
 
   ngOnInit(): void {
-    // Ao iniciar, pedimos para carregar. 
-    // Se já tivesse carregado antes, poderíamos verificar, mas por simplicidade recarregamos.
     this.store.dispatch(ProductActions.productApi.loadProducts());
   }
 
