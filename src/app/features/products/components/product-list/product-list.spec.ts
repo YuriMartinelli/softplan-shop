@@ -8,10 +8,12 @@ import { ConfirmationDialogService } from '../../../../shared/services/confirmat
 describe('ProductListComponent', () => {
   let component: ProductListComponent;
   let fixture: ComponentFixture<ProductListComponent>;
-  let dialogService: jasmine.SpyObj<ConfirmationDialogService>;
+  let dialogService: jest.Mocked<ConfirmationDialogService>;
 
   beforeEach(async () => {
-    const dialogServiceSpy = jasmine.createSpyObj('ConfirmationDialogService', ['confirm']);
+    const dialogServiceMock = {
+      confirm: jest.fn()
+    };
 
     await TestBed.configureTestingModule({
       imports: [ProductListComponent],
@@ -21,14 +23,14 @@ describe('ProductListComponent', () => {
             products: { items: [], loading: false, error: null }
           }
         }),
-        { provide: ConfirmationDialogService, useValue: dialogServiceSpy }
+        { provide: ConfirmationDialogService, useValue: dialogServiceMock }
       ]
     })
       .compileComponents();
 
     fixture = TestBed.createComponent(ProductListComponent);
     component = fixture.componentInstance;
-    dialogService = TestBed.inject(ConfirmationDialogService) as jasmine.SpyObj<ConfirmationDialogService>;
+    dialogService = TestBed.inject(ConfirmationDialogService) as jest.Mocked<ConfirmationDialogService>;
     await fixture.whenStable();
   });
 
@@ -37,7 +39,7 @@ describe('ProductListComponent', () => {
   });
 
   it('should show confirmation dialog when deleting a product', () => {
-    dialogService.confirm.and.returnValue(of(true));
+    dialogService.confirm.mockReturnValue(of(true));
     
     component.onDelete(1);
     
@@ -45,7 +47,7 @@ describe('ProductListComponent', () => {
   });
 
   it('should not dispatch delete action when user cancels', () => {
-    dialogService.confirm.and.returnValue(of(false));
+    dialogService.confirm.mockReturnValue(of(false));
     
     component.onDelete(1);
     

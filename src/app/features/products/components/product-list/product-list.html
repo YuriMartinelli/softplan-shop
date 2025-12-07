@@ -1,7 +1,7 @@
 <div class="product-container">
     <header class="header">
         <h1>Catálogo de Produtos</h1>
-        <a routerLink="/create" class="btn-primary">Novo Produto</a>
+        <!-- <a routerLink="/create" class="btn-primary">Novo Produto</a> -->
     </header>
 
     @if (isLoading()) {
@@ -12,7 +12,7 @@
 
     @if (error()) {
     <div class="error-state">
-        <p>Erro ao carregar: {{ error() }}</p>
+        <p>Erro ao carregar produtos. Por favor, tente novamente.</p>
     </div>
     }
 
@@ -30,8 +30,8 @@
                 <p class="price">{{ product.price | currency:'BRL' }}</p>
 
                 <div class="card-actions">
-                    <a [routerLink]="['/edit', product.id]" class="btn-edit">Editar</a>
-                    <button (click)="onDelete(product.id)" class="btn-delete">Excluir</button>
+                    <!-- <a [routerLink]="['/edit', product.id]" class="btn-edit">Editar</a> -->
+                    <button (click)="onDelete(product.id)" class="btn-delete" [attr.aria-label]="'Excluir produto ' + product.title">Excluir</button>
                 </div>
             </div>
         </div>
