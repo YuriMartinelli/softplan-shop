@@ -13,7 +13,7 @@ export interface ConfirmationDialogData {
 })
 export class ConfirmationDialogService {
   private dialogSubject = new Subject<ConfirmationDialogData>();
-  private responseSubject = new Subject<boolean>();
+  private currentResponseSubject: Subject<boolean> | null = null;
 
   dialog$ = this.dialogSubject.asObservable();
 
@@ -25,13 +25,20 @@ export class ConfirmationDialogService {
       cancelText: 'Cancelar'
     };
 
+    // Create a new Subject for each dialog request to avoid cross-dialog contamination
+    const responseSubject = new Subject<boolean>();
+    this.currentResponseSubject = responseSubject;
+    
     this.dialogSubject.next(data);
 
-    // Use first() to automatically complete and unsubscribe after receiving one value
-    return this.responseSubject.pipe(first());
+    // Return an observable that completes after the first emission
+    return responseSubject.pipe(first());
   }
 
   respond(confirmed: boolean): void {
-    this.responseSubject.next(confirmed);
+    if (this.currentResponseSubject) {
+      this.currentResponseSubject.next(confirmed);
+      this.currentResponseSubject.complete();
+    }
   }
 }
