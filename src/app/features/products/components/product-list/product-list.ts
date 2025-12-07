@@ -6,6 +6,7 @@ import { Store } from '@ngrx/store';
 // Imports da nossa arquitetura
 import { ProductActions } from '../../data-access/state/product.actions';
 import { selectItems, selectLoading, selectError } from '../../data-access/state/product.reducer';
+import { ConfirmationDialogService } from '../../../../shared/services/confirmation-dialog.service';
 
 @Component({
   selector: 'app-product-list',
@@ -18,6 +19,7 @@ import { selectItems, selectLoading, selectError } from '../../data-access/state
 })
 export class ProductListComponent implements OnInit {
   private readonly store = inject(Store);
+  private readonly dialogService = inject(ConfirmationDialogService);
 
   products = this.store.selectSignal(selectItems);
   isLoading = this.store.selectSignal(selectLoading);
@@ -28,8 +30,11 @@ export class ProductListComponent implements OnInit {
   }
 
   onDelete(id: number): void {
-    if (confirm('Tem certeza que deseja remover este produto?')) {
-      this.store.dispatch(ProductActions.productApi.deleteProduct({ id }));
-    }
+    this.dialogService.confirm('Tem certeza que deseja remover este produto?')
+      .subscribe(confirmed => {
+        if (confirmed) {
+          this.store.dispatch(ProductActions.productApi.deleteProduct({ id }));
+        }
+      });
   }
 }
