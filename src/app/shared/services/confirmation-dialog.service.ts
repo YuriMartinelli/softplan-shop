@@ -25,6 +25,11 @@ export class ConfirmationDialogService {
       cancelText: 'Cancelar'
     };
 
+    // Complete any pending response subject to prevent memory leaks
+    if (this.currentResponseSubject) {
+      this.currentResponseSubject.complete();
+    }
+
     // Create a fresh Subject for each confirmation request to avoid cross-contamination
     this.currentResponseSubject = new Subject<boolean>();
 
@@ -35,10 +40,11 @@ export class ConfirmationDialogService {
   }
 
   respond(confirmed: boolean): void {
-    if (this.currentResponseSubject) {
-      this.currentResponseSubject.next(confirmed);
-      this.currentResponseSubject.complete();
+    const subject = this.currentResponseSubject;
+    if (subject) {
       this.currentResponseSubject = null;
+      subject.next(confirmed);
+      subject.complete();
     }
   }
 }
