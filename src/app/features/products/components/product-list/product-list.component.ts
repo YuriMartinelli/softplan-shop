@@ -1,7 +1,8 @@
-import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy, DestroyRef } from '@angular/core';
 import { CommonModule } from '@angular/common'; // Para CurrencyPipe
 import { RouterModule } from '@angular/router';
 import { Store } from '@ngrx/store';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 // Imports da nossa arquitetura
 import { ProductActions } from '../../data-access/state/product.actions';
@@ -12,14 +13,15 @@ import { ConfirmationDialogService } from '../../../../shared/services/confirmat
   selector: 'app-product-list',
   standalone: true,
   imports: [CommonModule, RouterModule],
-  templateUrl: './product-list.html',
-  styleUrl: './product-list.scss',
+  templateUrl: './product-list.component.html',
+  styleUrl: './product-list.component.scss',
   // OnPush é OBRIGATÓRIO para performance e para "provar" que você sabe change detection
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProductListComponent implements OnInit {
   private readonly store = inject(Store);
   private readonly dialogService = inject(ConfirmationDialogService);
+  private readonly destroyRef = inject(DestroyRef);
 
   products = this.store.selectSignal(selectItems);
   isLoading = this.store.selectSignal(selectLoading);
@@ -31,6 +33,7 @@ export class ProductListComponent implements OnInit {
 
   onDelete(id: number): void {
     this.dialogService.confirm('Tem certeza que deseja remover este produto?')
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(confirmed => {
         if (confirmed) {
           this.store.dispatch(ProductActions.productApi.deleteProduct({ id }));

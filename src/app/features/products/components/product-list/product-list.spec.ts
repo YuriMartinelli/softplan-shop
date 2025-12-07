@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { of } from 'rxjs';
 
-import { ProductListComponent } from './product-list';
+import { ProductListComponent } from './product-list.component';
 import { ConfirmationDialogService } from '../../../../shared/services/confirmation-dialog.service';
 
 describe('ProductListComponent', () => {
