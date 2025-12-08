@@ -1,0 +1,22 @@
+@if (currentDialog) {
+<div class="dialog-overlay" role="dialog" aria-modal="true"
+  [attr.aria-labelledby]="currentDialog.title ? 'dialog-title' : null"
+  [attr.aria-label]="!currentDialog.title ? currentDialog.message : null" (click)="onCancel()"
+  (keydown.escape)="onCancel()" (keydown.enter)="onCancel()" (keydown.space)="onCancel()" tabindex="-1">
+  <div #dialogContainer class="dialog-container" role="document" (click)="$event.stopPropagation()"
+    (keydown.escape)="onCancel()" tabindex="0">
+    @if (currentDialog.title) {
+    <h2 id="dialog-title" class="dialog-title">{{ currentDialog.title }}</h2>
+    }
+    <p class="dialog-message">{{ currentDialog.message }}</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        {{ currentDialog.cancelText }}
+      </button>
+      <button type="button" class="btn-confirm" (click)="onConfirm()">
+        {{ currentDialog.confirmText }}
+      </button>
+    </div>
+  </div>
+</div>
+}
