@@ -1,6 +1,7 @@
 <div class="product-container">
     <header class="header">
         <h1>Catálogo de Produtos</h1>
+        <a class="btn-primary" routerLink="/products/create">Novo produto</a>
     </header>
 
     @if (isLoading()) {
@@ -29,12 +30,13 @@
                 <p class="price">{{ product.price | currency:'BRL' }}</p>
 
                 <div class="card-actions">
-                    <button 
-                      type="button"
-                      (click)="onDelete(product.id)" 
-                      class="btn-delete"
-                      [attr.aria-label]="'Excluir produto ' + product.title">
-                      Excluir
+                    <a class="btn-edit" [routerLink]="['/products/edit', product.id]"
+                        [attr.aria-label]="'Editar produto ' + product.title">
+                        Editar
+                    </a>
+                    <button type="button" (click)="onDelete(product.id)" class="btn-delete"
+                        [attr.aria-label]="'Excluir produto ' + product.title">
+                        Excluir
                     </button>
                 </div>
             </div>

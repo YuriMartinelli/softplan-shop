@@ -5,12 +5,14 @@ import { ProductActions } from './product.actions';
 export interface ProductState {
     items: Product[];
     loading: boolean;
+    loaded: boolean;
     error: string | null;
 }
 
 const initialState: ProductState = {
     items: [],
     loading: false,
+    loaded: false,
     error: null,
 };
 
@@ -26,14 +28,23 @@ export const productFeature = createFeature({
             loading: true,
             error: null
         })),
-        on(productApi.loadProductsSuccess, (state, { products }) => ({
-            ...state,
-            loading: false,
-            items: products
-        })),
+        on(productApi.loadProductsSuccess, (state, { products }) => {
+            const existingById = new Map(state.items.map(p => [p.id, p]));
+            const merged = products.map(p => existingById.get(p.id) ?? p);
+            // Keep locally created items that are not yet on the backend response
+            const missingLocal = state.items.filter(p => !merged.some(m => m.id === p.id));
+
+            return {
+                ...state,
+                loading: false,
+                loaded: true,
+                items: [...merged, ...missingLocal]
+            };
+        }),
         on(productApi.loadProductsFailure, (state, { error }) => ({
             ...state,
             loading: false,
+            loaded: true,
             error
         })),
 
@@ -45,7 +56,8 @@ export const productFeature = createFeature({
         on(productApi.deleteProductSuccess, (state, { id }) => ({
             ...state,
             items: state.items.filter((p) => p.id !== id),
-            loading: false
+            loading: false,
+            loaded: true
         })),
         on(productApi.deleteProductFailure, (state, { error }) => ({
             ...state,
@@ -61,7 +73,8 @@ export const productFeature = createFeature({
         on(productApi.createProductSuccess, (state, { product }) => ({
             ...state,
             items: [...state.items, product],
-            loading: false
+            loading: false,
+            loaded: true
         })),
         on(productApi.createProductFailure, (state, { error }) => ({
             ...state,
@@ -77,7 +90,8 @@ export const productFeature = createFeature({
         on(productApi.updateProductSuccess, (state, { product }) => ({
             ...state,
             items: state.items.map(p => p.id === product.id ? product : p),
-            loading: false
+            loading: false,
+            loaded: true
         })),
         on(productApi.updateProductFailure, (state, { error }) => ({
             ...state,
@@ -90,5 +104,6 @@ export const productFeature = createFeature({
 export const {
     selectItems,
     selectLoading,
-    selectError
+    selectError,
+    selectLoaded
 } = productFeature;

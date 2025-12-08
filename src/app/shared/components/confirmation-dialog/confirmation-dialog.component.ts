@@ -29,7 +29,10 @@ export class ConfirmationDialogComponent implements AfterViewInit {
       if (data) {
         this.previousActiveElement = document.activeElement as HTMLElement;
         // Wait for view to render before focusing
-        setTimeout(() => this.focusDialog(), 0);
+        setTimeout(() => {
+          this.cdr.detectChanges();
+          this.focusDialog();
+        }, 0);
       }
     });
   }
@@ -41,7 +44,9 @@ export class ConfirmationDialogComponent implements AfterViewInit {
   }
 
   private focusDialog(): void {
-    this.dialogContainer?.nativeElement.focus();
+    if (this.dialogContainer) {
+      this.dialogContainer.nativeElement.focus();
+    }
   }
 
   private restoreFocus(): void {

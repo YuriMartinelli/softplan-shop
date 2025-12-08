@@ -1,0 +1,62 @@
+<div class="form-page">
+    <header class="form-header">
+        <div>
+            <p class="eyebrow">Produtos</p>
+            <h1>{{ isEditMode() ? 'Editar produto' : 'Novo produto' }}</h1>
+        </div>
+        <button type="button" class="link" (click)="onCancel()">Voltar</button>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="form-card">
+        <div class="field">
+            <label for="title">Nome</label>
+            <input id="title" type="text" formControlName="title" placeholder="Ex.: Camiseta Softplan"
+                aria-required="true" />
+            @if (titleControl.touched && titleControl.invalid) {
+            <div class="error">Nome é obrigatório.</div>
+            }
+        </div>
+
+        <div class="field">
+            <label for="image">URL da imagem</label>
+            <input id="image" type="url" formControlName="image" placeholder="https://..." aria-required="true" />
+            @if (imageControl.touched && imageControl.invalid) {
+            <div class="error">Informe a URL da imagem.</div>
+            }
+            @if (imageControl.value) {
+            <div class="preview">
+                <img [src]="imageControl.value" alt="Pré-visualização" loading="lazy" />
+            </div>
+            }
+        </div>
+
+        <div class="field">
+            <label for="price">Preço</label>
+            <div class="input-prefix">
+                <span>R$</span>
+                <input id="price" type="number" min="0.01" step="0.01" formControlName="price" aria-required="true"
+                    placeholder="0,00" />
+            </div>
+            @if (priceControl.touched && priceControl.hasError('required')) {
+            <div class="error">Preço é obrigatório.</div>
+            }
+            @if (priceControl.touched && priceControl.hasError('min')) {
+            <div class="error">Preço deve ser maior que 0.</div>
+            }
+        </div>
+
+        <div class="field">
+            <label for="description">Descrição</label>
+            <textarea id="description" rows="4" formControlName="description" placeholder="Detalhes do produto"
+                aria-required="true"></textarea>
+            @if (descriptionControl.touched && descriptionControl.invalid) {
+            <div class="error">Descrição é obrigatória.</div>
+            }
+        </div>
+
+        <div class="actions">
+            <button type="button" class="btn-secondary" (click)="onCancel()">Cancelar</button>
+            <button type="submit" class="btn-primary" [disabled]="form.invalid">Salvar</button>
+        </div>
+    </form>
+</div>

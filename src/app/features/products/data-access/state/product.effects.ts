@@ -39,4 +39,32 @@ export class ProductEffects {
             )
         )
     );
+
+    createProduct$ = createEffect(() =>
+        this.actions$.pipe(
+            ofType(this.api.createProduct),
+            exhaustMap(({ product }) =>
+                this.productsService.create(product).pipe(
+                    map((created) => this.api.createProductSuccess({ product: created })),
+                    catchError((error) =>
+                        of(this.api.createProductFailure({ error: error.message }))
+                    )
+                )
+            )
+        )
+    );
+
+    updateProduct$ = createEffect(() =>
+        this.actions$.pipe(
+            ofType(this.api.updateProduct),
+            exhaustMap(({ id, product }) =>
+                this.productsService.update(id, product).pipe(
+                    map((updated) => this.api.updateProductSuccess({ product: updated })),
+                    catchError((error) =>
+                        of(this.api.updateProductFailure({ error: error.message }))
+                    )
+                )
+            )
+        )
+    );
 }

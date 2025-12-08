@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
 import { of } from 'rxjs';
 
@@ -27,9 +28,10 @@ describe('ProductListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ProductListComponent],
       providers: [
+        provideRouter([]),
         provideMockStore({
           initialState: {
-            products: { items: [], loading: false, error: null }
+            products: { items: [], loading: false, loaded: false, error: null }
           }
         }),
         { provide: ConfirmationDialogService, useValue: dialogServiceSpy }
