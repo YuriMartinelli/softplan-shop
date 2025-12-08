@@ -9,13 +9,20 @@ import { ProductActions } from '../../data-access/state/product.actions';
 describe('ProductListComponent', () => {
   let component: ProductListComponent;
   let fixture: ComponentFixture<ProductListComponent>;
-  let dialogService: ConfirmationDialogService;
   let store: MockStore;
+  let confirmCalls: string[];
+  let confirmReturn$ = of(true);
 
   beforeEach(async () => {
+    confirmCalls = [];
+    confirmReturn$ = of(true);
+
     const dialogServiceSpy = {
-      confirm: jest.fn()
-    } as unknown as ConfirmationDialogService;
+      confirm: (message: string) => {
+        confirmCalls.push(message);
+        return confirmReturn$;
+      }
+    } as ConfirmationDialogService;
 
     await TestBed.configureTestingModule({
       imports: [ProductListComponent],
@@ -32,7 +39,6 @@ describe('ProductListComponent', () => {
 
     fixture = TestBed.createComponent(ProductListComponent);
     component = fixture.componentInstance;
-    dialogService = TestBed.inject(ConfirmationDialogService);
     store = TestBed.inject(MockStore);
     await fixture.whenStable();
   });
@@ -42,24 +48,30 @@ describe('ProductListComponent', () => {
   });
 
   it('should show confirmation dialog and dispatch delete action when user confirms', () => {
-    const dispatchSpy = jest.spyOn(store, 'dispatch');
-    (dialogService.confirm as jest.Mock).mockReturnValue(of(true));
+    const dispatched: unknown[] = [];
+    store.dispatch = ((action: unknown) => {
+      dispatched.push(action);
+      return action;
+    }) as unknown as typeof store.dispatch;
+    confirmReturn$ = of(true);
 
     component.onDelete(1);
 
-    expect(dialogService.confirm).toHaveBeenCalledWith('Tem certeza que deseja remover este produto?');
-    expect(dispatchSpy).toHaveBeenCalledWith(ProductActions.productApi.deleteProduct({ id: 1 }));
+    expect(confirmCalls[0]).toBe('Tem certeza que deseja remover este produto?');
+    expect(dispatched).toContainEqual(ProductActions.productApi.deleteProduct({ id: 1 }));
   });
 
   it('should not dispatch delete action when user cancels', () => {
-    const dispatchSpy = jest.spyOn(store, 'dispatch');
-    (dialogService.confirm as jest.Mock).mockReturnValue(of(false));
-    const dispatchSpy = jest.spyOn(store, 'dispatch');
+    const dispatched: unknown[] = [];
+    store.dispatch = ((action: unknown) => {
+      dispatched.push(action);
+      return action;
+    }) as unknown as typeof store.dispatch;
+    confirmReturn$ = of(false);
 
     component.onDelete(1);
 
-    expect(dialogService.confirm).toHaveBeenCalled();
-    expect(dispatchSpy).not.toHaveBeenCalled();
-    expect(dispatchSpy).not.toHaveBeenCalledWith(ProductActions.productApi.deleteProduct({ id: 1 }));
+    expect(confirmCalls.length).toBeGreaterThan(0);
+    expect(dispatched.length).toBe(0);
   });
 });
