@@ -1,48 +1,68 @@
-<div class="product-container">
-    <header class="header">
-        <h1>Catálogo de Produtos</h1>
-        <a class="btn-primary" routerLink="/products/create">Novo produto</a>
+<div class="space-y-6">
+    <header class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Catálogo</p>
+            <h1 class="text-2xl font-semibold text-ink">Produtos</h1>
+        </div>
+        <a routerLink="/products/create"
+            class="inline-flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600">
+            <span class="text-base leading-none">+</span>
+            <span>Cadastrar produto</span>
+        </a>
     </header>
 
     @if (isLoading()) {
-    <div class="loading-state">
-        <p>Carregando produtos...</p>
+    <div class="rounded-xl border border-border bg-white px-6 py-10 text-center text-slate-600 shadow-sm">
+        <div class="mx-auto mb-3 h-10 w-10 animate-spin rounded-full border-4 border-brand-100 border-t-brand-600">
+        </div>
+        <p class="text-sm font-medium">Carregando produtos...</p>
     </div>
     }
 
     @if (error()) {
-    <div class="error-state">
-        <p>Erro ao carregar: {{ error() }}</p>
+    <div class="rounded-xl border border-red-200 bg-red-50 px-6 py-6 text-sm text-red-700 shadow-sm">
+        <p class="font-semibold">Erro ao carregar</p>
+        <p class="text-red-600">{{ error() }}</p>
     </div>
     }
 
     @if (!isLoading() && !error()) {
-    <div class="product-grid">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         @for (product of products(); track product.id) {
-        <div class="product-card">
-            <div class="card-image">
-                <img [src]="product.image" [alt]="product.title" loading="lazy">
+        <article
+            class="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-white shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg">
+            <div class="relative aspect-[4/3] bg-white">
+                <img [src]="product.image" [alt]="product.title" loading="lazy"
+                    class="h-full w-full object-contain p-4 transition duration-200 ease-out group-hover:scale-[1.05]" />
             </div>
 
-            <div class="card-content">
-                <h3>{{ product.title }}</h3>
-                <p class="category">{{ product.category }}</p>
-                <p class="price">{{ product.price | currency:'BRL' }}</p>
+            <div class="flex flex-1 flex-col gap-3 px-4 pb-4">
+                <div class="space-y-1">
+                    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-brand-600">{{ product.category }}
+                    </p>
+                    <h3 class="line-clamp-2 text-base font-semibold text-ink">{{ product.title }}</h3>
+                    <p class="text-lg font-bold text-ink">{{ product.price | currency:'BRL' }}</p>
+                </div>
 
-                <div class="card-actions">
-                    <a class="btn-edit" [routerLink]="['/products/edit', product.id]"
+                <div class="mt-auto flex gap-2">
+                    <a class="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-brand-200 bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-700 transition hover:border-brand-300 hover:bg-brand-100"
+                        [routerLink]="['/products/edit', product.id]"
                         [attr.aria-label]="'Editar produto ' + product.title">
                         Editar
                     </a>
-                    <button type="button" (click)="onDelete(product.id)" class="btn-delete"
+                    <button type="button" (click)="onDelete(product.id)"
+                        class="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 transition hover:border-red-300 hover:bg-red-100"
                         [attr.aria-label]="'Excluir produto ' + product.title">
                         Excluir
                     </button>
                 </div>
             </div>
-        </div>
+        </article>
         } @empty {
-        <p>Nenhum produto encontrado.</p>
+        <div
+            class="col-span-full rounded-xl border border-border bg-white px-6 py-8 text-center text-slate-600 shadow-sm">
+            Nenhum produto encontrado.
+        </div>
         }
     </div>
     }

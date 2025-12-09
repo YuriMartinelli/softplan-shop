@@ -1,69 +1,90 @@
-<div class="form-page">
-    <header class="form-header">
-        <div>
-            <p class="eyebrow">Produtos</p>
-            <h1>{{ isEditMode() ? 'Editar produto' : 'Novo produto' }}</h1>
+<div class="space-y-6">
+    <header class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-1">
+            <p class="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Produtos</p>
+            <h1 class="text-2xl font-semibold text-ink">{{ isEditMode() ? 'Editar produto' : 'Novo produto' }}</h1>
         </div>
-        <button type="button" class="link" (click)="onCancel()">Voltar</button>
+        <button type="button"
+            class="inline-flex items-center justify-center rounded-full px-3 py-2 text-sm font-semibold text-brand-700 transition hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+            (click)="onCancel()">
+            Voltar
+        </button>
     </header>
 
-    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="form-card">
-        <div class="field">
-            <label for="title">Nome</label>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate
+        class="space-y-5 rounded-xl border border-border bg-white p-6 shadow-soft">
+        <div class="space-y-2">
+            <label for="title" class="text-sm font-semibold text-ink">Nome</label>
             <input id="title" type="text" formControlName="title" placeholder="Ex.: Camiseta Softplan"
-                aria-required="true" />
+                aria-required="true"
+                class="w-full rounded-lg border border-border bg-white px-3 py-2.5 text-sm text-ink shadow-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100" />
             @if (titleControl.touched && titleControl.invalid) {
-            <div class="error">Nome é obrigatório.</div>
+            <p class="text-sm font-medium text-red-600">Nome é obrigatório.</p>
             }
         </div>
 
-        <div class="field">
-            <label for="image">URL da imagem</label>
-            <input id="image" type="url" formControlName="image" placeholder="https://..." aria-required="true" />
+        <div class="space-y-2">
+            <label for="image" class="text-sm font-semibold text-ink">URL da imagem</label>
+            <input id="image" type="url" formControlName="image" placeholder="https://..." aria-required="true"
+                class="w-full rounded-lg border border-border bg-white px-3 py-2.5 text-sm text-ink shadow-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100" />
             @if (imageControl.touched && imageControl.hasError('required')) {
-            <div class="error">Informe a URL da imagem.</div>
+            <p class="text-sm font-medium text-red-600">Informe a URL da imagem.</p>
             }
             @if (imageControl.value) {
-            <div class="preview">
+            <div class="space-y-2 rounded-lg border border-border bg-surface p-3">
                 <img [src]="imageControl.value" alt="Pré-visualização" loading="lazy" (error)="imageLoadError = true"
-                    (load)="imageLoadError = false" *ngIf="!imageLoadError" />
+                    (load)="imageLoadError = false" *ngIf="!imageLoadError"
+                    class="h-48 w-full rounded-md object-contain" />
                 @if (imageControl.touched && imageControl.hasError('pattern')) {
-                <div class="error">Informe uma URL válida para a imagem (ex: https://exemplo.com/imagem.jpg).</div>
+                <p class="text-sm font-medium text-red-600">
+                    Informe uma URL válida para a imagem (ex: https://exemplo.com/imagem.jpg).
+                </p>
                 }
-                <div class="error" *ngIf="imageLoadError">
+                <p class="text-sm font-medium text-red-600" *ngIf="imageLoadError">
                     Não foi possível carregar a imagem. Verifique a URL.
-                </div>
+                </p>
             </div>
             }
         </div>
 
-        <div class="field">
-            <label for="price">Preço</label>
-            <div class="input-prefix">
-                <span>R$</span>
+        <div class="space-y-2">
+            <label for="price" class="text-sm font-semibold text-ink">Preço</label>
+            <div class="flex items-center gap-2">
+                <span
+                    class="rounded-lg border border-border bg-surface px-3 py-2 text-sm font-semibold text-slate-700">R$</span>
                 <input id="price" type="number" min="0.01" step="0.01" formControlName="price" aria-required="true"
-                    placeholder="0,00" />
+                    placeholder="0,00"
+                    class="w-full rounded-lg border border-border bg-white px-3 py-2.5 text-sm text-ink shadow-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100" />
             </div>
             @if (priceControl.touched && priceControl.hasError('required')) {
-            <div class="error">Preço é obrigatório.</div>
+            <p class="text-sm font-medium text-red-600">Preço é obrigatório.</p>
             }
             @if (priceControl.touched && priceControl.hasError('min')) {
-            <div class="error">Preço deve ser maior que 0.</div>
+            <p class="text-sm font-medium text-red-600">Preço deve ser maior que 0.</p>
             }
         </div>
 
-        <div class="field">
-            <label for="description">Descrição</label>
+        <div class="space-y-2">
+            <label for="description" class="text-sm font-semibold text-ink">Descrição</label>
             <textarea id="description" rows="4" formControlName="description" placeholder="Detalhes do produto"
-                aria-required="true"></textarea>
+                aria-required="true"
+                class="w-full rounded-lg border border-border bg-white px-3 py-2.5 text-sm text-ink shadow-sm outline-none transition focus:border-brand-400 focus:ring-4 focus:ring-brand-100"></textarea>
             @if (descriptionControl.touched && descriptionControl.invalid) {
-            <div class="error">Descrição é obrigatória.</div>
+            <p class="text-sm font-medium text-red-600">Descrição é obrigatória.</p>
             }
         </div>
 
-        <div class="actions">
-            <button type="button" class="btn-secondary" (click)="onCancel()">Cancelar</button>
-            <button type="submit" class="btn-primary" [disabled]="form.invalid">Salvar</button>
+        <div class="flex flex-col gap-3 sm:flex-row sm:justify-end">
+            <button type="button"
+                class="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                (click)="onCancel()">
+                Cancelar
+            </button>
+            <button type="submit"
+                class="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:bg-brand-200"
+                [disabled]="form.invalid">
+                Salvar
+            </button>
         </div>
     </form>
 </div>
