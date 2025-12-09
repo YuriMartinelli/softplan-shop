@@ -29,16 +29,21 @@ export const productFeature = createFeature({
             error: null
         })),
         on(productApi.loadProductsSuccess, (state, { products }) => {
-            const existingById = new Map(state.items.map(p => [p.id, p]));
-            const merged = products.map(p => existingById.get(p.id) ?? p);
-            // Keep locally created items that are not yet on the backend response
-            const missingLocal = state.items.filter(p => !merged.some(m => m.id === p.id));
+            // Keep only truly local items (not yet saved to backend)
+            const localOnlyItems = state.items.filter(p => p._isLocalOnly === true);
+            
+            // Remove the _isLocalOnly flag from backend responses
+            const cleanedProducts = products.map(p => {
+                // eslint-disable-next-line @typescript-eslint/no-unused-vars
+                const { _isLocalOnly, ...rest } = p;
+                return rest as Product;
+            });
 
             return {
                 ...state,
                 loading: false,
                 loaded: true,
-                items: [...merged, ...missingLocal]
+                items: [...cleanedProducts, ...localOnlyItems]
             };
         }),
         on(productApi.loadProductsFailure, (state, { error }) => ({
@@ -70,12 +75,18 @@ export const productFeature = createFeature({
             loading: true,
             error: null
         })),
-        on(productApi.createProductSuccess, (state, { product }) => ({
-            ...state,
-            items: [...state.items, product],
-            loading: false,
-            loaded: true
-        })),
+        on(productApi.createProductSuccess, (state, { product }) => {
+            // Remove _isLocalOnly flag from the successfully created product
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { _isLocalOnly, ...cleanProduct } = product;
+            
+            return {
+                ...state,
+                items: [...state.items, cleanProduct as Product],
+                loading: false,
+                loaded: true
+            };
+        }),
         on(productApi.createProductFailure, (state, { error }) => ({
             ...state,
             loading: false,
@@ -87,12 +98,18 @@ export const productFeature = createFeature({
             loading: true,
             error: null
         })),
-        on(productApi.updateProductSuccess, (state, { product }) => ({
-            ...state,
-            items: state.items.map(p => p.id === product.id ? product : p),
-            loading: false,
-            loaded: true
-        })),
+        on(productApi.updateProductSuccess, (state, { product }) => {
+            // Remove _isLocalOnly flag from the successfully updated product
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { _isLocalOnly, ...cleanProduct } = product;
+            
+            return {
+                ...state,
+                items: state.items.map(p => p.id === cleanProduct.id ? cleanProduct as Product : p),
+                loading: false,
+                loaded: true
+            };
+        }),
         on(productApi.updateProductFailure, (state, { error }) => ({
             ...state,
             loading: false,
