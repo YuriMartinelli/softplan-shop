@@ -9,6 +9,7 @@ export interface Product {
         rate: number;
         count: number;
     };
+    _isLocalOnly?: boolean; // Flag to distinguish local items not yet saved to backend
 }
 
-export type CreateProductDTO = Omit<Product, 'id' | 'rating'>;
+export type CreateProductDTO = Omit<Product, 'id' | 'rating' | '_isLocalOnly'>;
