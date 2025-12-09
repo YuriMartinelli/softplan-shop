@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
 import { of } from 'rxjs';
 
@@ -27,9 +28,10 @@ describe('ProductListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [ProductListComponent],
       providers: [
+        provideRouter([]),
         provideMockStore({
           initialState: {
-            products: { items: [], loading: false, error: null }
+            products: { items: [], loading: false, loaded: false, error: null }
           }
         }),
         { provide: ConfirmationDialogService, useValue: dialogServiceSpy }
@@ -72,6 +74,40 @@ describe('ProductListComponent', () => {
     component.onDelete(1);
 
     expect(confirmCalls.length).toBeGreaterThan(0);
+    expect(dispatched.length).toBe(0);
+  });
+
+  it('should dispatch loadProducts action when loaded is false', () => {
+    const dispatched: unknown[] = [];
+    store.dispatch = ((action: unknown) => {
+      dispatched.push(action);
+      return action;
+    }) as unknown as typeof store.dispatch;
+
+    // Set loaded to false
+    store.setState({
+      products: { items: [], loading: false, loaded: false, error: null }
+    });
+
+    component.ngOnInit();
+
+    expect(dispatched).toContainEqual(ProductActions.productApi.loadProducts());
+  });
+
+  it('should not dispatch loadProducts action when loaded is true', () => {
+    const dispatched: unknown[] = [];
+    store.dispatch = ((action: unknown) => {
+      dispatched.push(action);
+      return action;
+    }) as unknown as typeof store.dispatch;
+
+    // Set loaded to true
+    store.setState({
+      products: { items: [], loading: false, loaded: true, error: null }
+    });
+
+    component.ngOnInit();
+
     expect(dispatched.length).toBe(0);
   });
 });

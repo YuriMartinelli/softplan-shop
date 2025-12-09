@@ -6,7 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 // Imports da nossa arquitetura
 import { ProductActions } from '../../data-access/state/product.actions';
-import { selectItems, selectLoading, selectError } from '../../data-access/state/product.reducer';
+import { selectItems, selectLoading, selectError, selectLoaded } from '../../data-access/state/product.reducer';
 import { ConfirmationDialogService } from '../../../../shared/services/confirmation-dialog.service';
 
 @Component({
@@ -26,9 +26,12 @@ export class ProductListComponent implements OnInit {
   products = this.store.selectSignal(selectItems);
   isLoading = this.store.selectSignal(selectLoading);
   error = this.store.selectSignal(selectError);
+  loaded = this.store.selectSignal(selectLoaded);
 
   ngOnInit(): void {
-    this.store.dispatch(ProductActions.productApi.loadProducts());
+    if (!this.loaded()) {
+      this.store.dispatch(ProductActions.productApi.loadProducts());
+    }
   }
 
   onDelete(id: number): void {
