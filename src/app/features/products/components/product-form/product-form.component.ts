@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, OnInit, computed, injec
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
+import { Actions, ofType } from '@ngrx/effects';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { take } from 'rxjs';
 
@@ -27,6 +28,7 @@ export class ProductFormComponent implements OnInit {
     private readonly route = inject(ActivatedRoute);
     private readonly fb = inject(NonNullableFormBuilder);
     private readonly destroyRef = inject(DestroyRef);
+    private readonly actions$ = inject(Actions);
 
     private productId: number | null = null;
     private currentProduct: Product | null = null;
@@ -61,11 +63,11 @@ export class ProductFormComponent implements OnInit {
 
         if (this.isEditMode()) {
             this.dispatchUpdate();
+            this.waitForUpdateCompletion();
         } else {
             this.dispatchCreate();
+            this.waitForCreateCompletion();
         }
-
-        this.navigateToList();
     }
 
     onCancel(): void {
@@ -126,6 +128,38 @@ export class ProductFormComponent implements OnInit {
 
     private navigateToList(): void {
         this.router.navigate(['/products']);
+    }
+
+    private waitForCreateCompletion(): void {
+        this.actions$.pipe(
+            ofType(
+                ProductActions.productApi.createProductSuccess,
+                ProductActions.productApi.createProductFailure
+            ),
+            take(1),
+            takeUntilDestroyed(this.destroyRef)
+        ).subscribe((action) => {
+            if (action.type === ProductActions.productApi.createProductSuccess.type) {
+                this.navigateToList();
+            }
+            // On failure, stay on the form so the user can see any error messages
+        });
+    }
+
+    private waitForUpdateCompletion(): void {
+        this.actions$.pipe(
+            ofType(
+                ProductActions.productApi.updateProductSuccess,
+                ProductActions.productApi.updateProductFailure
+            ),
+            take(1),
+            takeUntilDestroyed(this.destroyRef)
+        ).subscribe((action) => {
+            if (action.type === ProductActions.productApi.updateProductSuccess.type) {
+                this.navigateToList();
+            }
+            // On failure, stay on the form so the user can see any error messages
+        });
     }
 
     // Exposed for template readability
