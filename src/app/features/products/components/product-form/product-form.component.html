@@ -23,19 +23,13 @@
             @if (imageControl.touched && imageControl.hasError('required')) {
             <div class="error">Informe a URL da imagem.</div>
             }
-            @if (imageControl.touched && imageControl.hasError('pattern')) {
-            <div class="error">Informe uma URL válida para a imagem (ex: https://exemplo.com/imagem.jpg).</div>
-            }
             @if (imageControl.value) {
             <div class="preview">
-                <img
-                    [src]="imageControl.value"
-                    alt="Pré-visualização"
-                    loading="lazy"
-                    (error)="imageLoadError = true"
-                    (load)="imageLoadError = false"
-                    *ngIf="!imageLoadError"
-                />
+                <img [src]="imageControl.value" alt="Pré-visualização" loading="lazy" (error)="imageLoadError = true"
+                    (load)="imageLoadError = false" *ngIf="!imageLoadError" />
+                @if (imageControl.touched && imageControl.hasError('pattern')) {
+                <div class="error">Informe uma URL válida para a imagem (ex: https://exemplo.com/imagem.jpg).</div>
+                }
                 <div class="error" *ngIf="imageLoadError">
                     Não foi possível carregar a imagem. Verifique a URL.
                 </div>

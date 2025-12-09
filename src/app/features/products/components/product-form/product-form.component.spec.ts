@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, Router } from '@angular/router';
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
-import { Observable, ReplaySubject } from 'rxjs';
+import { ReplaySubject } from 'rxjs';
 
 import { ProductFormComponent } from './product-form.component';
 import { ProductActions } from '../../data-access/state/product.actions';
@@ -96,7 +96,7 @@ describe('ProductFormComponent', () => {
             price: 3500,
             description: 'Potente',
             category: 'tech',
-            image: 'img'
+            image: 'https://img'
         };
 
         await setup({ id: 1 }, { products: { items: [product], loading: false, loaded: true, error: null } });
@@ -105,7 +105,7 @@ describe('ProductFormComponent', () => {
             title: 'Notebook',
             price: 3500,
             description: 'Potente',
-            image: 'img'
+            image: 'https://img'
         });
 
         const dispatched: unknown[] = [];
@@ -114,11 +114,11 @@ describe('ProductFormComponent', () => {
             return action;
         }) as unknown as typeof store.dispatch;
 
-        component.form.patchValue({ price: 3600, image: 'img2' });
+        component.form.patchValue({ price: 3600, image: 'https://img2' });
         component.onSubmit();
 
         expect(dispatched).toContainEqual(
-            ProductActions.productApi.updateProduct({ id: 1, product: { title: 'Notebook', price: 3600, description: 'Potente', category: 'tech', image: 'img2' } })
+            ProductActions.productApi.updateProduct({ id: 1, product: { title: 'Notebook', price: 3600, description: 'Potente', category: 'tech', image: 'https://img2' } })
         );
 
         // Navigation should not happen immediately
@@ -132,7 +132,7 @@ describe('ProductFormComponent', () => {
                 price: 3600,
                 description: 'Potente',
                 category: 'tech',
-                image: 'img2'
+                image: 'https://img2'
             }
         }));
 
@@ -185,7 +185,7 @@ describe('ProductFormComponent', () => {
             price: 3500,
             description: 'Potente',
             category: 'tech',
-            image: 'img'
+            image: 'https://img'
         };
 
         await setup({ id: 1 }, { products: { items: [product], loading: false, loaded: true, error: null } });
@@ -200,7 +200,7 @@ describe('ProductFormComponent', () => {
         component.onSubmit();
 
         expect(dispatched).toContainEqual(
-            ProductActions.productApi.updateProduct({ id: 1, product: { title: 'Notebook', price: 3600, description: 'Potente', category: 'tech', image: 'img' } })
+            ProductActions.productApi.updateProduct({ id: 1, product: { title: 'Notebook', price: 3600, description: 'Potente', category: 'tech', image: 'https://img' } })
         );
 
         // Navigation should not happen immediately

@@ -32,12 +32,18 @@ export class ProductFormComponent implements OnInit {
 
     private productId: number | null = null;
     private currentProduct: Product | null = null;
+    imageLoadError = false;
 
     form = this.fb.group({
         title: this.fb.control<string>('', { validators: [Validators.required] }),
         price: this.fb.control<number>(0, { validators: [Validators.required, Validators.min(0.01)] }),
         description: this.fb.control<string>('', { validators: [Validators.required] }),
-        image: this.fb.control<string>(DEFAULT_IMAGE, { validators: [Validators.required] })
+        image: this.fb.control<string>(DEFAULT_IMAGE, {
+            validators: [
+                Validators.required,
+                Validators.pattern(/^https?:\/\/.+/)
+            ]
+        })
     });
 
     isEditMode = computed(() => this.productId !== null);
