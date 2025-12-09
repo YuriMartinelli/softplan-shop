@@ -14,8 +14,7 @@ describe('ProductFormComponent', () => {
     let fixture: ComponentFixture<ProductFormComponent>;
     let component: ProductFormComponent;
     let store: MockStore;
-    let router: { navigate: jasmine.Spy };
-    let actions$: ReplaySubject<unknown>;
+    let router: { navigate: jest.Mock };
 
     const baseState = {
         products: { items: [] as Product[], loading: false, loaded: false, error: null }
@@ -35,7 +34,7 @@ describe('ProductFormComponent', () => {
         }).compileComponents();
 
         store = TestBed.inject(MockStore);
-        router = TestBed.inject(Router) as unknown as { navigate: jasmine.Spy };
+        router = TestBed.inject(Router) as unknown as { navigate: jest.Mock };
 
         fixture = TestBed.createComponent(ProductFormComponent);
         component = fixture.componentInstance;
