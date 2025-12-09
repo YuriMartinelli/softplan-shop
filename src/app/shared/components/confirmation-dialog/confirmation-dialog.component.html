@@ -1,10 +1,8 @@
 @if (currentDialog) {
-<div class="dialog-overlay" role="dialog" aria-modal="true"
-  [attr.aria-labelledby]="currentDialog.title ? 'dialog-title' : null"
+<dialog class="dialog-overlay" aria-modal="true" [attr.aria-labelledby]="currentDialog.title ? 'dialog-title' : null"
   [attr.aria-label]="!currentDialog.title ? currentDialog.message : null" (click)="onCancel()"
-  (keydown.escape)="onCancel()" (keydown.enter)="onCancel()" (keydown.space)="onCancel()" tabindex="-1">
-  <div #dialogContainer class="dialog-container" role="document" (click)="$event.stopPropagation()"
-    (keydown.escape)="onCancel()" tabindex="0">
+  (keydown.escape)="onCancel()" (keydown.enter)="onCancel()" (keydown.space)="onCancel()">
+  <div #dialogContainer class="dialog-container" tabindex="0" (click)="$event.stopPropagation()" (keydown.escape)="onCancel()">
     @if (currentDialog.title) {
     <h2 id="dialog-title" class="dialog-title">{{ currentDialog.title }}</h2>
     }
@@ -18,5 +16,5 @@
       </button>
     </div>
   </div>
-</div>
+</dialog>
 }
