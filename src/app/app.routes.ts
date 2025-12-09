@@ -7,14 +7,14 @@ export const routes: Routes = [
         pathMatch: 'full'
     },
     {
-        path: 'products',
-        loadComponent: () => import('./features/products/components/product-list/product-list.component')
-            .then(m => m.ProductListComponent)
-    },
-    {
         path: 'products/create',
         loadComponent: () => import('./features/products/components/product-form/product-form.component')
             .then(m => m.ProductFormComponent)
+    },
+    {
+        path: 'products',
+        loadComponent: () => import('./features/products/components/product-list/product-list.component')
+            .then(m => m.ProductListComponent)
     },
     {
         path: 'products/edit/:id',
