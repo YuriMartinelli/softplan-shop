@@ -25,7 +25,17 @@
             }
             @if (imageControl.value) {
             <div class="preview">
-                <img [src]="imageControl.value" alt="Pré-visualização" loading="lazy" />
+                <img
+                    [src]="imageControl.value"
+                    alt="Pré-visualização"
+                    loading="lazy"
+                    (error)="imageLoadError = true"
+                    (load)="imageLoadError = false"
+                    *ngIf="!imageLoadError"
+                />
+                <div class="error" *ngIf="imageLoadError">
+                    Não foi possível carregar a imagem. Verifique a URL.
+                </div>
             </div>
             }
         </div>
