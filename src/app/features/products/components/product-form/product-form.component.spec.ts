@@ -29,7 +29,7 @@ describe('ProductFormComponent', () => {
         }).compileComponents();
 
         store = TestBed.inject(MockStore);
-        router = TestBed.inject(Router) as unknown as { navigate: jasmine.Spy };
+        router = TestBed.inject(Router) as unknown as { navigate: jest.Mock };
 
         fixture = TestBed.createComponent(ProductFormComponent);
         component = fixture.componentInstance;
