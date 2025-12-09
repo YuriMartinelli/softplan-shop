@@ -62,7 +62,7 @@ Implementação completa do padrão Redux através do NgRx Store:
 - Previsibilidade do fluxo de dados (unidirecional)
 - Histórico completo de mudanças (útil para debugging)
 - Melhor testabilidade através de funções puras
-- Gerenciamento eficiente de operações assíncronascom tratamento de erros centralizado
+- Gerenciamento eficiente de operações assíncronas com tratamento de erros centralizado
 - Facilita a implementação de funcionalidades complexas (undo/redo, time-travel debugging)
 
 **Trade-off**: Maior complexidade inicial e boilerplate, porém com ganhos significativos em aplicações de médio/grande porte.
