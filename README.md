@@ -115,7 +115,6 @@ Todos os componentes utilizam `ChangeDetectionStrategy.OnPush`:
 - Performance significativamente melhor
 - Menos ciclos de change detection
 - Força práticas de imutabilidade
-- Demonstra conhecimento avançado do framework
 
 ### 6. **Lazy Loading de Rotas**
 
@@ -197,11 +196,6 @@ this.dialogService.confirm('...')
 - ✅ Melhor testabilidade
 - ✅ Padrão escalável para aplicações complexas
 
-**Contras**:
-- ❌ Maior curva de aprendizado
-- ❌ Mais boilerplate inicial
-- ❌ Pode ser over-engineering para apps muito simples
-
 **Justificativa**: Para um sistema de produtos que pode crescer com novas features (carrinho, checkout, autenticação), NgRx oferece uma base sólida e escalável.
 
 #### 2. **Tailwind CSS vs Angular Material**
@@ -236,21 +230,6 @@ this.dialogService.confirm('...')
 - ❌ Alguns recursos específicos do Angular podem ter quirks
 
 **Justificativa**: Performance e developer experience superiores compensam a configuração adicional.
-
-#### 4. **API Externa (Fake Store) vs Backend Próprio**
-
-**Escolha**: API externa como demonstração
-
-**Prós**:
-- ✅ Setup rápido
-- ✅ Foco na implementação frontend
-- ✅ Demonstra integração com APIs REST
-
-**Contras**:
-- ❌ Limitações da API (retorna IDs fixos)
-- ❌ Não persiste dados realmente
-
-**Justificativa**: Para um projeto de demonstração focado em habilidades frontend, uma API mock é suficiente e permite foco nas melhores práticas do Angular.
 
 ### Priorização de Funcionalidades
 
