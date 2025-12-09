@@ -15,6 +15,7 @@ describe('ProductFormComponent', () => {
     let component: ProductFormComponent;
     let store: MockStore;
     let router: { navigate: jest.Mock };
+    let actions$: ReplaySubject<unknown>;
 
     const baseState = {
         products: { items: [] as Product[], loading: false, loaded: false, error: null }
@@ -22,7 +23,7 @@ describe('ProductFormComponent', () => {
 
     const setup = async (routeParams: Record<string, unknown> = {}, stateOverride?: Partial<typeof baseState>) => {
         actions$ = new ReplaySubject(1);
-        
+
         await TestBed.configureTestingModule({
             imports: [ProductFormComponent],
             providers: [
@@ -68,22 +69,22 @@ describe('ProductFormComponent', () => {
                 }
             })
         );
-        
+
         // Navigation should not happen immediately
         expect(router.navigate).not.toHaveBeenCalled();
-        
+
         // Simulate success action
-        actions$.next(ProductActions.productApi.createProductSuccess({ 
-            product: { 
-                id: 1, 
-                title: 'Produto X', 
-                price: 99.9, 
-                description: 'Detalhe', 
-                category: 'general', 
-                image: 'https://img/x.png' 
-            } 
+        actions$.next(ProductActions.productApi.createProductSuccess({
+            product: {
+                id: 1,
+                title: 'Produto X',
+                price: 99.9,
+                description: 'Detalhe',
+                category: 'general',
+                image: 'https://img/x.png'
+            }
         }));
-        
+
         // Now navigation should happen
         expect(router.navigate).toHaveBeenCalledWith(['/products']);
     });
@@ -119,22 +120,22 @@ describe('ProductFormComponent', () => {
         expect(dispatched).toContainEqual(
             ProductActions.productApi.updateProduct({ id: 1, product: { title: 'Notebook', price: 3600, description: 'Potente', category: 'tech', image: 'img2' } })
         );
-        
+
         // Navigation should not happen immediately
         expect(router.navigate).not.toHaveBeenCalled();
-        
+
         // Simulate success action
-        actions$.next(ProductActions.productApi.updateProductSuccess({ 
-            product: { 
-                id: 1, 
-                title: 'Notebook', 
-                price: 3600, 
-                description: 'Potente', 
-                category: 'tech', 
-                image: 'img2' 
-            } 
+        actions$.next(ProductActions.productApi.updateProductSuccess({
+            product: {
+                id: 1,
+                title: 'Notebook',
+                price: 3600,
+                description: 'Potente',
+                category: 'tech',
+                image: 'img2'
+            }
         }));
-        
+
         // Now navigation should happen
         expect(router.navigate).toHaveBeenCalledWith(['/products']);
     });
@@ -166,13 +167,13 @@ describe('ProductFormComponent', () => {
                 }
             })
         );
-        
+
         // Navigation should not happen immediately
         expect(router.navigate).not.toHaveBeenCalled();
-        
+
         // Simulate failure action
         actions$.next(ProductActions.productApi.createProductFailure({ error: 'Network error' }));
-        
+
         // Navigation should still not happen
         expect(router.navigate).not.toHaveBeenCalled();
     });
@@ -201,13 +202,13 @@ describe('ProductFormComponent', () => {
         expect(dispatched).toContainEqual(
             ProductActions.productApi.updateProduct({ id: 1, product: { title: 'Notebook', price: 3600, description: 'Potente', category: 'tech', image: 'img' } })
         );
-        
+
         // Navigation should not happen immediately
         expect(router.navigate).not.toHaveBeenCalled();
-        
+
         // Simulate failure action
         actions$.next(ProductActions.productApi.updateProductFailure({ error: 'Network error' }));
-        
+
         // Navigation should still not happen
         expect(router.navigate).not.toHaveBeenCalled();
     });

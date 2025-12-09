@@ -29,21 +29,20 @@ export const productFeature = createFeature({
             error: null
         })),
         on(productApi.loadProductsSuccess, (state, { products }) => {
-            // Keep only truly local items (not yet saved to backend)
-            const localOnlyItems = state.items.filter(p => p._isLocalOnly === true);
-            
-            // Remove the _isLocalOnly flag from backend responses
-            const cleanedProducts = products.map(p => {
-                // eslint-disable-next-line @typescript-eslint/no-unused-vars
-                const { _isLocalOnly, ...rest } = p;
-                return rest as Product;
-            });
+            const existingById = new Map(state.items.map(p => [p.id, p]));
+
+            // Map backend products, preserving existing instances when ids match
+            const mergedBackend = products.map((p) => existingById.get(p.id) ?? p);
+
+            const backendIds = new Set(products.map(p => p.id));
+            // Keep locals that are not present in backend response
+            const remainingLocals = state.items.filter(p => !backendIds.has(p.id));
 
             return {
                 ...state,
                 loading: false,
                 loaded: true,
-                items: [...cleanedProducts, ...localOnlyItems]
+                items: [...mergedBackend, ...remainingLocals]
             };
         }),
         on(productApi.loadProductsFailure, (state, { error }) => ({
@@ -79,7 +78,7 @@ export const productFeature = createFeature({
             // Remove _isLocalOnly flag from the successfully created product
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const { _isLocalOnly, ...cleanProduct } = product;
-            
+
             return {
                 ...state,
                 items: [...state.items, cleanProduct as Product],
@@ -102,7 +101,7 @@ export const productFeature = createFeature({
             // Remove _isLocalOnly flag from the successfully updated product
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const { _isLocalOnly, ...cleanProduct } = product;
-            
+
             return {
                 ...state,
                 items: state.items.map(p => p.id === cleanProduct.id ? cleanProduct as Product : p),
