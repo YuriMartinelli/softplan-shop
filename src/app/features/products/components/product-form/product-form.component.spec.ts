@@ -12,7 +12,7 @@ describe('ProductFormComponent', () => {
     let fixture: ComponentFixture<ProductFormComponent>;
     let component: ProductFormComponent;
     let store: MockStore;
-    let router: { navigate: jasmine.Spy };
+    let router: { navigate: jest.Mock };
 
     const baseState = {
         products: { items: [] as Product[], loading: false, loaded: false, error: null }
